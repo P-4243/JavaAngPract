@@ -12,13 +12,16 @@ import java.util.List;
 @NoArgsConstructor
 @Getter
 @Setter
+
 public class Category {
     @Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     private Long id;
 
-    private String name;
+    private String catName;
 
     @OneToMany(mappedBy = "category",fetch=FetchType.LAZY)
     private List<Product> products;
+
+
 }

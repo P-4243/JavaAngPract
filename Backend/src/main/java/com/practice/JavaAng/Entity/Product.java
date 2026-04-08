@@ -27,6 +27,7 @@ public class Product {
     private Category category;
     private Double price;
     private Integer stock;
+    private Boolean isFlashSaleActive;
 //    private Double disCountPercentage;
 //    private boolean isFlashSalesActive;
     //boolean is a Primitive. It can only ever be true or false. It cannot be null.

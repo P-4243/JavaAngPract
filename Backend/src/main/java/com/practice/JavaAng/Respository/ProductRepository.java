@@ -17,7 +17,8 @@ public interface ProductRepository extends JpaRepository<Product,Long> {
 //            "left join fetch " +
 //            "c.products " +
 //            "where c.name=:name")
-@Query("SELECT c FROM Category c LEFT JOIN FETCH c.products WHERE c.name = :name")
+
+@Query("SELECT c FROM Category c LEFT JOIN FETCH c.products WHERE c.catName = :name")
     Optional<Category> findByNameWithProducts(@Param("name") String name);
     //join used over "auto-version" code, to overcome n+1 problem
 }

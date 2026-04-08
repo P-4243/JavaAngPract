@@ -1,0 +1,62 @@
+<div class="product-container">
+
+  @if (product$ | async; as products) {
+
+    @if (countdown$ | async; as time) {
+
+      <div class="product-grid">
+
+        @for (p of products; track p.id ?? p.name) {
+
+          <div class="product-card" (click)="onCardClick()">
+
+            <h3>{{ p.name }}</h3>
+            <p>₹{{ p.price }}</p>
+
+            <span class="badge">{{ p.categoryName }}</span>
+
+            <p [class.out-of-stock]="p.stock === 0">
+              {{ p.stock === 0 ? 'Out of Stock' : ('Stock: ' + p.stock) }}
+            </p>
+
+            <div class="timer-container" [class.pulse-animation]="isUrgent">
+              End in: {{ time }}
+            </div>
+
+            <button 
+              type="button"
+              (click)="onBuyNow($event, p)"
+              [disabled]="isLoading(p)">
+
+              {{ isLoading(p) ? 'Processing...' : 'Buy Now' }}
+
+            </button>
+
+          </div>
+
+        } @empty {
+
+          <div class="no-products">
+            No flash sales active right now!
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+  } @else {
+
+    <div class="loader">
+      Fetching flash sale deals....
+    </div>
+
+  }
+
+</div>
+
+<!-- <ng-template #loading>
+        <div class="loader">Fetching Flash Sale Deals...</div>
+</ng-template> -->
+
